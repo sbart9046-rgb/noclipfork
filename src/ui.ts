@@ -3,6 +3,7 @@
 
 import { GIT_SHORT_REVISION, GITHUB_REVISION_URL, GITHUB_URL, IS_DEVELOPMENT } from './BuildVersion.js';
 import { Camera, CameraController, CameraControllerClass, FPSCameraController, OrbitCameraController, OrthoCameraController } from './Camera.js';
+import { RaceCameraController } from './RaceMode.js';
 import { Color, colorToCSS } from './Color.js';
 import { DebugFloaterHolder } from './DebugFloaters.js';
 import { GlobalGrabManager } from './GrabManager.js';
@@ -1895,7 +1896,7 @@ export class RadioButtons implements Widget {
 
 class ViewerSettings extends Panel {
     private fovSlider: Slider;
-    private camControllerClasses: CameraControllerClass[] = [FPSCameraController, OrbitCameraController, OrthoCameraController];
+    private camControllerClasses: CameraControllerClass[] = [FPSCameraController, OrbitCameraController, OrthoCameraController, RaceCameraController];
     private camRadioButtons: RadioButtons;
     private camSpeedSlider: Slider;
     private invertYCheckbox: Checkbox;
@@ -1911,7 +1912,7 @@ class ViewerSettings extends Panel {
         this.contents.style.lineHeight = '36px';
 
         // Don't change the order
-        this.camRadioButtons = new RadioButtons('Camera Controls', ['WASD', 'Orbit', 'Ortho']);
+        this.camRadioButtons = new RadioButtons('Camera Controls', ['WASD', 'Orbit', 'Ortho', 'Race']);
         this.camRadioButtons.onselectedchange = () => {
             if (ui.studioModeEnabled)
                 return;
